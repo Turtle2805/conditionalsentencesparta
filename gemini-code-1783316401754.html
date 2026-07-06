@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Câu Điều Kiện - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatPattern {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 100px 100px, 50px 50px; }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M9 26c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8C11.1 18.4 10.2 18 9 18c-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8C6.9 25.6 7.8 26 9 26zm30 0c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8-.7-.8-1.7-1.2-2.8-1.2-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8.7.8 1.7 1.2 2.8 1.2zM24 48c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8-.7-.8-1.7-1.2-2.8-1.2-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8.7.8 1.7 1.2 2.8 1.2z' fill='%23ffffff' fill-opacity='0.8' fill-rule='evenodd'/%3E%3C/svg%3E"), 
+                            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff' fill-opacity='0.6'%3E%3Cpath d='M10 15h4v4h-4zm20 30h4v4h-4zm40-20h4v4h-4zM20 70h4v4h-4z'/%3E%3Cpath d='M9.5 10.5l3 3m-3 0l3-3m57.5 17.5l3 3m-3 0l3-3M26.5 42.5l3 3m-3 0l3-3' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatPattern 25s linear infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .header-panel {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: 3px solid #8854C0;
+        }
+
+        .header-panel h1 {
+            font-size: 14pt;
+            color: #8854C0;
+            margin: 0;
+            font-weight: 900;
+        }
+
+        .alert-box {
+            background-color: #FFF3CD;
+            border: 3px solid #FFEBAA;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #E6B800;
+            text-align: center;
+            color: #856404;
+        }
+
+        .alert-box h2 {
+            margin: 0 0 8px 0;
+            font-size: 13pt;
+            font-weight: 900;
+            color: #D35400;
+        }
+
+        .alert-box p {
+            margin: 5px 0;
+            font-size: 10.5pt;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06);
+            border: 3px solid #F1F2F6;
+            transition: transform 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 11.5pt;
+            color: #2C3E50;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background: #FFFFFF;
+            border: 3px solid #E4E7EB;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-size: 11pt;
+            font-weight: 700;
+            color: #4A5568;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #E4E7EB;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 0 #E4E7EB;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn.correct {
+            background-color: #00D26A !important;
+            border-color: #00A855 !important;
+            color: white !important;
+            box-shadow: 0 4px 0 #00A855 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #FF4757 !important;
+            border-color: #D63031 !important;
+            color: white !important;
+            box-shadow: 0 4px 0 #D63031 !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .shake-animation {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid #00C9A7;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            color: #00C9A7;
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+
+        .explanation-step {
+            font-size: 10pt;
+            color: #4A5568;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        
+        .explanation-step strong {
+            color: #2D3748;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 35px 0 50px 0;
+        }
+
+        .btn-submit {
+            background: #FDCB6E;
+            color: #2C3E50;
+            font-size: 14pt;
+            font-weight: 900;
+            padding: 12px 45px;
+            border: 4px solid #E6A115;
+            border-radius: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #E6A115;
+            transition: all 0.1s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #E6A115;
+        }
+
+        .modal-result {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-result-content {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid #00C9A7;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-score {
+            font-size: 28pt;
+            font-weight: 900;
+            color: #00C9A7;
+            margin: 12px 0;
+        }
+
+        .modal-comment {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #4A5568;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .modal-close-btn {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 11pt;
+            font-weight: 900;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #009E82;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <div class="header-panel">
+            <h1>Giáo viên tạo: Ms Lê Hằng English</h1>
+        </div>
+
+        <div class="alert-box">
+            <h2>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h2>
+            <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+            <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+            <p><strong>* Kéo tới đâu, làm tới đó! *</strong></p>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-container">
+            <button class="btn-submit" onclick="submitQuiz()">NỘP BÀI XEM ĐIỂM</button>
+        </div>
+    </div>
+
+    <div class="modal-result" id="result-modal">
+        <div class="modal-result-content">
+            <div style="font-size: 35pt;">🎉</div>
+            <div style="font-weight: 900; font-size: 15pt; color: #2C3E50;">KẾT QUẢ BÀI LÀM CỦA CON</div>
+            <div class="modal-score" id="modal-score-text">0/0</div>
+            <div class="modal-comment" id="modal-comment-text">Lời nhận xét từ cô...</div>
+            <button class="modal-close-btn" onclick="closeModal()">ĐÓNG XEM LẠI BÀI</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { id: 1, question: "If you freeze water, it ______ into solid ice, which is a common scientific fact in our life.", options: [{ key: "A", text: "turn" }, { key: "B", text: "turned" }, { key: "C", text: "turning" }, { key: "D", text: "turns" }], correct: "D", explanation: { step1: "Nếu con đóng băng nước, nó sẽ chuyển thành đá rắn.", step2: "A. turn; B. turned; C. turning; D. turns (chia ở hiện tại đơn số ít).", step3: "Đây là câu điều kiện loại 0 nói về chân lý khoa học thực tế luôn đúng nên cả hai vế đều chia Hiện tại đơn.", step4: "Chủ ngữ 'it' ngôi thứ ba số ít bắt buộc động từ phải thêm s/es nên loại A, B, C." } },
+            { id: 2, question: "Providing that the weather ______ fine tomorrow, we will organize the outdoor team-building activity in the park.", options: [{ key: "A", text: "is" }, { key: "B", text: "will be" }, { key: "C", text: "was" }, { key: "D", text: "would be" }], correct: "A", explanation: { step1: "Miễn là thời tiết ngày mai tốt, chúng tôi sẽ tổ chức hoạt động ngoài trời.", step2: "A. is; B. will be; C. was; D. would be.", step3: "Cụm 'Providing that' đóng vai trò như 'If'. Mệnh đề sau có tương lai đơn 'will organize' (loại 1) nên vế điều kiện chia Hiện tại đơn.", step4: "Không dùng trợ động từ tương lai 'will' ngay sát sau liên từ điều kiện nên loại B." } },
+            { id: 3, question: "Were I ______ that difficult situation again, I would handle it in a much more professional manner.", options: [{ key: "A", text: "face" }, { key: "B", text: "to face" }, { key: "C", text: "to be face" }, { key: "D", text: "would face" }], correct: "B", explanation: { step1: "Nếu tôi đối mặt với tình huống khó khăn đó lần nữa, tôi sẽ xử lý chuyên nghiệp hơn.", step2: "A. face; B. to face; C. to be face; D. would face.", step3: "Đây là cấu trúc đảo ngữ động từ thường của câu điều kiện loại 2: Were + S + to V.", step4: "Theo đúng công thức đảo ngữ loại 2 phải điền dạng 'to + V nguyên thể' nên chọn B." } },
+            { id: 4, question: "If she ______ to the seminar last week, she would have understood the new marketing strategy better.", options: [{ key: "A", text: "went" }, { key: "B", text: "goes" }, { key: "C", text: "had gone" }, { key: "D", text: "would go" }], correct: "C", explanation: { step1: "Nếu tuần trước cô ấy đến buổi hội thảo, cô ấy đã hiểu chiến lược tiếp thị hơn rồi.", step2: "A. went; B. goes; C. had gone; D. would go.", step3: "Dấu hiệu thời gian quá khứ 'last week' và mệnh đề chính có 'would have understood' chỉ ra câu điều kiện loại 3.", step4: "Mệnh đề If loại 3 chia Quá khứ hoàn thành 'had + V3' nên chọn C." } },
+            { id: 5, question: "But for your support in the project, I ______ never have achieved this promotion, to be honest.", options: [{ key: "A", text: "will" }, { key: "B", text: "would" }, { key: "C", text: "did" }, { key: "D", text: "were" }], correct: "B", explanation: { step1: "Nếu không có sự hỗ trợ của bạn, tôi đã không bao giờ đạt được sự thăng tiến này.", step2: "A. will; B. would; C. did; D. were.", step3: "Cấu trúc giả định 'But for + Noun' tương tự câu điều kiện loại 3, mệnh đề chính có dạng S + would + have + V3.", step4: "Đề bài có sẵn 'never have achieved' nên vị trí trống chỉ cần điền động từ khuyết thiếu 'would'." } },
+            { id: 6, question: "Unless the government ______ immediate action to reduce carbon emissions, the environmental crisis will worsen significantly.", options: [{ key: "A", text: "takes" }, { key: "B", text: "took" }, { key: "C", text: "will take" }, { key: "D", text: "does not take" }], correct: "A", explanation: { step1: "Trừ khi chính phủ hành động ngay lập tức, cuộc khủng hoảng môi trường sẽ tồi tệ hơn.", step2: "A. takes; B. took; C. will take; D. does not take.", step3: "Mệnh đề chính dùng tương lai đơn 'will worsen' biểu thị điều kiện loại 1, mệnh đề chứa Unless chia Hiện tại đơn.", step4: "Bản chất từ 'Unless' đã mang nghĩa phủ định (Nếu không) nên mệnh đề sau nó không dùng phủ định lặp từ 'does not take'." } },
+            { id: 7, question: "Had they known about the traffic congestion, they ______ a different route to the airport yesterday.", options: [{ key: "A", text: "would take" }, { key: "B", text: "will take" }, { key: "C", text: "would have taken" }, { key: "D", text: "take" }], correct: "C", explanation: { step1: "Nếu hôm qua họ biết về việc tắc đường, họ đã đi đường khác đến sân bay.", step2: "A. would take; B. will take; C. would have taken; D. take.", step3: "Đảo ngữ bắt đầu bằng cụm 'Had + S + V3' kết hợp mốc 'yesterday' xác định câu điều kiện loại 3.", step4: "Mệnh đề chính điều kiện loại 3 dùng cấu trúc 'would + have + V3' nên chọn C." } },
+            { id: 8, question: "Had the central bank intervened earlier, inflation ______ under better control today.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "will be" }, { key: "D", text: "had been" }], correct: "B", explanation: { step1: "Nếu ngân hàng trung ương can thiệp sớm hơn, lạm phát đã được kiểm soát tốt hơn hôm nay.", step2: "A. is; B. would be; C. will be; D. had been.", step3: "Đây là câu điều kiện hỗn hợp 3 - 2: Giả định hành động quá khứ 'Had ... intervened' ảnh hưởng đến kết quả hiện tại 'today'.", step4: "Mệnh đề kết quả ở hiện tại chia theo cấu trúc loại 2 'would + V' nên đáp án đúng là B." } },
+            { id: 9, question: "If the algorithm proves biased, the entire dataset ______ re-evaluated immediately.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "will be" }, { key: "D", text: "were" }], correct: "C", explanation: { step1: "Nếu thuật toán chứng minh là sai lệch, toàn bộ dữ liệu sẽ được đánh giá lại ngay.", step2: "A. is; B. would be; C. will be; D. were.", step3: "Mệnh đề If chia hiện tại đơn 'proves' chỉ tình huống thực tế có thể xảy ra ở tương lai (loại 1).", step4: "Mệnh đề chính dùng cấu trúc bị động tương lai đơn 'will be + V3' nên chọn C." } },
+            { id: 10, question: "But for her meticulous review, the legal discrepancy ______ unnoticed.", options: [{ key: "A", text: "remains" }, { key: "B", text: "would remain" }, { key: "C", text: "would have remained" }, { key: "D", text: "remained" }], correct: "C", explanation: { step1: "Nếu không nhờ sự xem xét kỹ lưỡng của cô ấy, sai sót pháp lý đã bị bỏ qua rồi.", step2: "A. remains; B. would remain; C. would have remained; D. remained.", step3: "Cấu trúc giả định quá khứ loại 3 với 'But for', diễn tả thực tế trong quá khứ đã được phát hiện ra sai sót.", step4: "Mệnh đề chính áp dụng công thức loại 3 'would have + V3' nên chọn C." } },
+            { id: 11, question: "If digital literacy were higher nationwide, misinformation ______ less rapidly.", options: [{ key: "A", text: "spreads" }, { key: "B", text: "spread" }, { key: "C", text: "will spread" }, { key: "D", text: "would spread" }], correct: "D", explanation: { step1: "Nếu kiến thức kỹ thuật số toàn quốc cao hơn, thông tin sai lệch sẽ lan truyền chậm hơn.", step2: "A. spreads; B. spread; C. will spread; D. would spread.", step3: "Mệnh đề If chia động từ quá khứ giả định 'were' chỉ câu điều kiện loại 2 không có thật ở hiện tại.", step4: "Mệnh đề chính điều kiện loại 2 tuân theo công thức 'would + V' nên chọn D." } },
+            { id: 12, question: "Should the merger collapse, investor confidence ______ severely undermined.", options: [{ key: "A", text: "is" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "was" }], correct: "B", explanation: { step1: "Nếu việc sáp nhập sụp đổ, niềm tin của nhà đầu tư sẽ bị suy giảm nghiêm trọng.", step2: "A. is; B. will be; C. would be; D. was.", step3: "Cấu trúc đảo ngữ bắt đầu bằng từ 'Should' chỉ câu điều kiện loại 1 có thể xảy ra thực tế.", step4: "Mệnh đề kết quả tương ứng chia dạng tương lai đơn bị động 'will be + V3' nên chọn B." } },
+            { id: 13, question: "If the data had not been manipulated, the conclusions ______ fundamentally different.", options: [{ key: "A", text: "are" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "were" }], correct: "C", explanation: { step1: "Nếu dữ liệu không bị thao túng, các kết luận đã hoàn toàn khác biệt rồi.", step2: "A. are; B. would be; C. would have been; D. were.", step3: "Mệnh đề If dùng dạng quá khứ hoàn thành 'had not been manipulated' biểu thị điều kiện loại 3.", step4: "Mệnh đề chính chia theo công thức loại 3 'would have been' nên chọn C." } },
+            { id: 14, question: "Unless policymakers address structural inequality, economic recovery ______ uneven.", options: [{ key: "A", text: "remains" }, { key: "B", text: "would remain" }, { key: "C", text: "remained" }, { key: "D", text: "will remain" }], correct: "D", explanation: { step1: "Trừ khi các nhà hoạch định giải quyết bất bình đẳng, sự phục hồi kinh tế sẽ vẫn loang lổ.", step2: "A. remains; B. would remain; C. remained; D. will remain.", step3: "Mệnh đề chứa Unless chia hiện tại đơn 'address' chỉ tình huống thực tế -> Câu điều kiện loại 1.", step4: "Mệnh đề chính chia tương lai đơn 'will + V' nên chọn D." } },
+            { id: 15, question: "Were artificial intelligence to outperform human analysts consistently, regulatory frameworks ______ revised.", options: [{ key: "A", text: "must" }, { key: "B", text: "will be need" }, { key: "C", text: "would need to be" }, { key: "D", text: "needed" }], correct: "C", explanation: { step1: "Nếu trí tuệ nhân tạo liên tục vượt mặt con người, các khung quy định sẽ cần được sửa đổi.", step2: "A. must; B. will be need; C. would need to be; D. needed.", step3: "Đảo ngữ bắt đầu bằng từ 'Were' thể hiện giả định câu điều kiện loại 2 không có thực ở hiện tại.", step4: "Mệnh đề kết quả dùng dạng khuyết thiếu quá khứ bị động 'would need to be + V3' nên chọn C." } },
+            { id: 16, question: "If the contract had included clearer clauses, the arbitration process ______ shorter.", options: [{ key: "A", text: "is" }, { key: "B", text: "would have been" }, { key: "C", text: "would be" }, { key: "D", text: "was" }], correct: "B", explanation: { step1: "Nếu hợp đồng chứa các điều khoản rõ ràng hơn, quá trình trọng tài đã ngắn hơn.", step2: "A. is; B. would have been; C. would be; D. was.", step3: "Mệnh đề If chia quá khứ hoàn thành 'had included' khẳng định bối cảnh điều kiện loại 3.", step4: "Mệnh đề kết quả tương ứng áp dụng chuẩn công thức loại 3 'would have been' nên chọn B." } },
+            { id: 17, question: "If productivity continues to stagnate, wage growth ______ constrained.", options: [{ key: "A", text: "will remain" }, { key: "B", text: "remained" }, { key: "C", text: "remains" }, { key: "D", text: "would remain" }], correct: "A", explanation: { step1: "Nếu năng suất tiếp tục trì trệ, tăng trưởng tiền lương sẽ vẫn bị hạn chế.", step2: "A. will remain; B. remained; C. remains; D. would remain.", step3: "Mệnh đề If dùng hiện tại đơn 'continues' chỉ khả năng thực tế thời gian tới (loại 1).", step4: "Mệnh đề chính chia theo thì tương lai đơn 'will + V' nên chọn A." } },
+            { id: 18, question: "If he were less risk-averse, he ______ diversified his portfolio years ago.", options: [{ key: "A", text: "would" }, { key: "B", text: "would have" }, { key: "C", text: "will have" }, { key: "D", text: "has" }], correct: "B", explanation: { step1: "Nếu tính anh ấy bớt sợ rủi ro, anh ấy đã đa dạng hóa đầu tư từ nhiều năm trước.", step2: "A. would; B. would have; C. will have; D. has.", step3: "Câu điều kiện hỗn hợp diễn tả bản chất cố định hiện tại 'If he were' và nuối tiếc hành động quá khứ 'years ago'.", step4: "Vế kết quả chia theo cấu trúc quá khứ của loại 3 'would have + V3'. Có sẵn từ 'diversified' nên điền 'would have'." } },
+            { id: 19, question: "Had it not been for rapid vaccination campaigns, mortality rates ______ dramatically.", options: [{ key: "A", text: "increase" }, { key: "B", text: "would increase" }, { key: "C", text: "would have increased" }, { key: "D", text: "increased" }], correct: "C", explanation: { step1: "Nếu không có các chiến dịch tiêm chủng nhanh, tỷ lệ tử vong đã tăng vọt đáng sợ.", step2: "A. increase; B. would increase; C. would have increased; D. increased.", step3: "Cấu trúc đảo ngữ điều kiện loại 3 kinh điển: Had it not been for + Noun giả định sự việc quá khứ.", step4: "Mệnh đề chính tương ứng tuân theo cấu trúc loại 3 'would have + V3' nên đáp án chính xác là C." } },
+            { id: 20, question: "If inflation were to accelerate unexpectedly, central banks ______ emergency measures.", options: [{ key: "A", text: "implement" }, { key: "B", text: "will implement" }, { key: "C", text: "would implement" }, { key: "D", text: "implemented" }], correct: "C", explanation: { step1: "Nếu lạm phát bất ngờ tăng tốc, ngân hàng trung ương sẽ thực hiện biện pháp khẩn cấp.", step2: "A. implement; B. will implement; C. would implement; D. implemented.", step3: "Mệnh đề If chứa cấu trúc giả định tương lai không có thật 'were to + V' chỉ câu điều kiện loại 2.", step4: "Mệnh đề chính tương ứng áp dụng cấu trúc loại 2 'would + V' nên chọn C." } },
+            { id: 21, question: "If the ecosystem collapses, biodiversity ______ irreversibly damaged.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "was" }, { key: "D", text: "will be" }], correct: "D", explanation: { step1: "Nếu hệ sinh thái sụp đổ, đa dạng sinh học sẽ bị tàn phá không thể cứu vãn.", step2: "A. is; B. would be; C. was; D. will be.", step3: "Mệnh đề If chia hiện tại đơn 'collapses' chỉ mối hiểm họa thực tế ở hiện tại tương lai (loại 1).", step4: "Mệnh đề chính áp dụng cấu trúc bị động tương lai đơn 'will be + V3' nên chọn D." } },
+            { id: 22, question: "If consumer sentiment had improved earlier, retail sales ______ more robust today.", options: [{ key: "A", text: "are" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "were" }], correct: "B", explanation: { step1: "Nếu tâm lý người mua cải thiện sớm hơn, doanh số bán lẻ đã mạnh mẽ hơn hôm nay.", step2: "A. are; B. would be; C. would have been; D. were.", step3: "Mệnh đề If chia quá khứ hoàn thành 'had improved' phối hợp với mốc thời gian kết quả ở hiện tại 'today'.", step4: "Áp dụng cấu trúc điều kiện hỗn hợp 3 - 2, vế kết quả hiện tại dùng 'would + V' nên chọn B." } },
+            { id: 23, question: "If automation replaces routine jobs, workforce retraining ______ indispensable.", options: [{ key: "A", text: "will become" }, { key: "B", text: "becomes" }, { key: "C", text: "became" }, { key: "D", text: "would become" }], correct: "A", explanation: { step1: "Nếu tự động hóa thay thế các việc lặp đi lặp lại, việc đào tạo lại lao động sẽ là tất yếu.", step2: "A. will become; B. becomes; C. became; D. would become.", step3: "Mệnh đề If dùng hiện tại đơn 'replaces' diễn tả xu thế hoàn toàn có thể xảy ra thực tế -> Điều kiện loại 1.", step4: "Mệnh đề chính chia dạng tương lai đơn 'will + V' nên chọn A." } },
+            { id: 24, question: "Without sustained investment, innovation ecosystems ______ long-term competitiveness.", options: [{ key: "A", text: "lose" }, { key: "B", text: "would lose" }, { key: "C", text: "will lose" }, { key: "D", text: "lost" }], correct: "C", explanation: { step1: "Nếu không có đầu tư bền vững, hệ sinh thái đổi mới sẽ mất sức cạnh tranh lâu dài.", step2: "A. lose; B. would lose; C. will lose; D. lost.", step3: "Cụm từ đóng vai trò tương đương điều kiện loại 1 chỉ thực trạng khách quan ở tương lai: Without + Noun.", step4: "Mệnh đề chính áp dụng cấu trúc tương lai đơn 'will + V' nên đáp án đúng là C." } },
+            { id: 25, question: "Provided that fiscal discipline is maintained, sovereign debt levels ______ stabilize.", options: [{ key: "A", text: "stabilize" }, { key: "B", text: "would stabilize" }, { key: "C", text: "will stabilize" }, { key: "D", text: "stabilized" }], correct: "C", explanation: { step1: "Miễn là kỷ luật ngân sách được duy trì, mức nợ công quốc gia sẽ ổn định.", step2: "A. stabilize; B. would stabilize; C. will stabilize; D. stabilized.", step3: "Cụm từ liên từ điều kiện 'Provided that' mở đầu mệnh đề hiện tại đơn bị động 'is maintained' (loại 1).", step4: "Mệnh đề chính chia theo cấu trúc tương lai đơn 'will + V' nên đáp án chuẩn là C." } },
+            { id: 26, question: "Had the research been peer-reviewed rigorously, methodological flaws ______ detected sooner.", options: [{ key: "A", text: "would have been" }, { key: "B", text: "would be" }, { key: "C", text: "was" }, { key: "D", text: "were" }], correct: "A", explanation: { step1: "Nếu nghiên cứu được kiểm duyệt nghiêm ngặt, lỗi phương pháp đã được phát hiện sớm hơn.", step2: "A. would have been; B. would be; C. was; D. were.", step3: "Cấu trúc đảo ngữ quá khứ hoàn thành loại 3: Had + S + been + V3.", step4: "Mệnh đề chính tương ứng dùng dạng bị động loại 3 'would have been + V3' nên chọn A." } },
+            { id: 27, question: "If geopolitical tensions escalate further, global supply chains ______ disrupted again.", options: [{ key: "A", text: "are" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "were" }], correct: "B", explanation: { step1: "Nếu căng thẳng địa chính trị leo thang hơn, chuỗi cung ứng toàn cầu sẽ lại bị nghẽn.", step2: "A. are; B. will be; C. would be; D. were.", step3: "Mệnh đề If dùng hiện tại đơn 'escalate' báo hiệu nguy cơ thực tế tương lai -> Điều kiện loại 1.", step4: "Mệnh đề chính chia cấu trúc tương lai đơn bị động 'will be + V3' nên đáp án đúng là B." } },
+            { id: 28, question: "If she had not underestimated the competition, her startup ______ market share.", options: [{ key: "A", text: "gains" }, { key: "B", text: "would gain" }, { key: "C", text: "would have gained" }, { key: "D", text: "gained" }], correct: "C", explanation: { step1: "Nếu trước đây cô ấy không đánh giá thấp đối thủ, công ty của cô ấy đã giành được thị phần.", step2: "A. gains; B. would gain; C. would have gained; D. gained.", step3: "Mệnh đề If chứa quá khứ hoàn thành 'had not underestimated' thể hiện câu điều kiện loại 3.", step4: "Mệnh đề chính áp dụng công thức loại 3 'would have + V3' nên chọn C." } },
+            { id: 29, question: "If regulatory barriers were removed entirely, cross-border investment ______ significantly.", options: [{ key: "A", text: "increases" }, { key: "B", text: "will increase" }, { key: "C", text: "increased" }, { key: "D", text: "would increase" }], correct: "D", explanation: { step1: "Nếu rào cản pháp lý được gỡ bỏ hoàn toàn, đầu tư xuyên biên giới sẽ tăng mạnh.", step2: "A. increases; B. will increase; C. increased; D. would increase.", step3: "Mệnh đề If chia ở quá khứ đơn bị động 'were removed' báo hiệu giả định câu điều kiện loại 2.", step4: "Mệnh đề chính áp dụng công thức điều kiện loại 2 'would + V' nên chọn D." } },
+            { id: 30, question: "Had consumer demand not rebounded, the economy ______ deeper recession.", options: [{ key: "A", text: "enters" }, { key: "B", text: "would enter" }, { key: "C", text: "would have entered" }, { key: "D", text: "entered" }], correct: "C", explanation: { step1: "Nếu nhu cầu tiêu dùng không bật tăng trở lại, nền kinh tế đã rơi vào suy thoái sâu hơn.", step2: "A. enters; B. would enter; C. would have entered; D. entered.", step3: "Khởi đầu bằng cấu trúc đảo ngữ quá khứ hoàn thành loại 3: Had + S + not + V3.", step4: "Mệnh đề chính tuân thủ cấu trúc chuẩn loại 3 'would have + V3' nên chọn C." } },
+            { id: 31, question: "If transparency improves, institutional trust ______ gradually restored.", options: [{ key: "A", text: "is" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "was" }], correct: "B", explanation: { step1: "Nếu tính minh bạch cải thiện, niềm tin vào tổ chức sẽ dần được khôi phục.", step2: "A. is; B. will be; C. would be; D. was.", step3: "Mệnh đề If chia hiện tại đơn 'improves' chỉ tình huống thực tế khả thi tương lai (loại 1).", step4: "Mệnh đề chính chia bị động tương lai đơn 'will be + V3' nên đáp án chuẩn xác là B." } },
+            { id: 32, question: "Had the fiscal stimulus been withdrawn prematurely, economic growth ______ far weaker last quarter.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "was" }], correct: "C", explanation: { step1: "Nếu gói kích thích tài khóa bị rút sớm, tăng trưởng kinh tế đã yếu hơn nhiều trong quý trước.", step2: "A. is; B. would be; C. would have been; D. was.", step3: "Đảo ngữ loại 3 'Had ... been withdrawn' kết hợp trạng ngữ thời gian quá khứ đóng 'last quarter'.", step4: "Áp dụng câu điều kiện loại 3 thuần túy trái quá khứ 'would have been' nên chọn C." } },
+            { id: 33, question: "Provided that inflation moderates gradually, consumer confidence ______ steadily restored.", options: [{ key: "A", text: "is" }, { key: "B", text: "was" }, { key: "C", text: "would be" }, { key: "D", text: "will be" }], correct: "D", explanation: { step1: "Miễn là lạm phát giảm dần, niềm tin của người tiêu dùng sẽ được khôi phục ổn định.", step2: "A. is; B. was; C. would be; D. will be.", step3: "Liên từ điều kiện 'Provided that' đi cùng động từ hiện tại đơn 'moderates' thể hiện điều kiện loại 1.", step4: "Mệnh đề kết quả dùng cấu trúc tương lai đơn bị động 'will be + V3' nên chọn D." } },
+            { id: 34, question: "Had the policy been implemented transparently, public trust ______ eroded so drastically.", options: [{ key: "A", text: "would not" }, { key: "B", text: "would not have" }, { key: "C", text: "did not" }, { key: "D", text: "will not" }], correct: "B", explanation: { step1: "Nếu chính sách được thực thi minh bạch, niềm tin công chúng đã không bị xói mòn nghiêm trọng.", step2: "A. would not; B. would not have; C. did not; D. will not.", step3: "Đảo ngữ câu điều kiện loại 3: Had the policy been implemented.", step4: "Mệnh đề chính phủ định chia theo công thức loại 3 'would not have + V3'. Có sẵn từ 'eroded' nên chọn B." } },
+            { id: 35, question: "If demographic decline persists, pension systems ______ severe fiscal strain.", options: [{ key: "A", text: "experience" }, { key: "B", text: "experienced" }, { key: "C", text: "will experience" }, { key: "D", text: "would experience" }], correct: "C", explanation: { step1: "Nếu đà suy giảm dân số tiếp tục, hệ thống hưu trí sẽ gánh chịu áp lực tài chính nặng nề.", step2: "A. experience; B. experienced; C. will experience; D. would experience.", step3: "Mệnh đề If dùng hiện tại đơn 'persists' chỉ xu hướng thực tế tương lai -> Điều kiện loại 1.", step4: "Mệnh đề chính chia theo thì tương lai đơn 'will + V' nên chọn C." } },
+            { id: 36, question: "But for technological innovation, productivity growth ______ stagnant for decades.", options: [{ key: "A", text: "remains" }, { key: "B", text: "would remain" }, { key: "C", text: "remained" }, { key: "D", text: "would have remained" }], correct: "D", explanation: { step1: "Nếu không có đổi mới công nghệ, tăng trưởng năng suất đã trì trệ suốt nhiều thập kỷ qua.", step2: "A. remains; B. would remain; C. remained; D. would have remained.", step3: "Cấu trúc giả định quá khứ loại 3 'But for' kết hợp cụm trạng từ kéo dài quá khứ 'for decades'.", step4: "Mệnh đề chính áp dụng công thức điều kiện loại 3 'would have + V3' nên chọn D." } },
+            { id: 37, question: "If geopolitical alliances were to fragment further, global stability ______ considerably weakened.", options: [{ key: "A", text: "is" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "was" }], correct: "C", explanation: { step1: "Nếu các liên minh địa chính trị rạn nứt sâu hơn, sự ổn định toàn cầu sẽ bị suy yếu lớn.", step2: "A. is; B. will be; C. would be; D. was.", step3: "Mệnh đề If dùng giả định cấu trúc loại 2 'were to + V' diễn tả kịch bản không có thật hiện tại.", step4: "Mệnh đề kết quả tương ứng áp dụng bị động điều kiện loại 2 'would be + V3' nên chọn C." } },
+            { id: 38, question: "If the company had diversified earlier, it ______ less dependent on volatile markets now.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "were" }], correct: "B", explanation: { step1: "Nếu công ty đa dạng hóa sớm hơn trước đây, thì bây giờ nó đã ít phụ thuộc vào thị trường biến động.", step2: "A. is; B. would be; C. would have been; D. were.", step3: "Sự kết hợp điều kiện hỗn hợp 3 - 2: Mệnh đề If quá khứ hoàn thành 'had diversified' và kết quả có chữ 'now'.", step4: "Mệnh đề kết quả ở hiện tại chia theo hình thái câu điều kiện loại 2 'would + V' nên chọn B." } },
+            { id: 39, question: "Should financial contagion spread unchecked, emerging economies ______ disproportionately affected.", options: [{ key: "A", text: "will be" }, { key: "B", text: "are" }, { key: "C", text: "would be" }, { key: "D", text: "were" }], correct: "A", explanation: { step1: "Nếu cuộc khủng hoảng tài chính lây lan không kiểm soát, các nền kinh tế mới nổi sẽ bị vạ lây nặng.", step2: "A. will be; B. are; C. would be; D. were.", step3: "Khởi đầu bằng cấu trúc đảo ngữ câu điều kiện loại 1 'Should + S + V'.", step4: "Mệnh đề kết quả tương ứng chia dạng tương lai đơn bị động 'will be + V3' nên chọn A." } },
+            { id: 40, question: "If academic integrity were compromised systematically, institutional credibility ______ irretrievably damaged.", options: [{ key: "A", text: "is" }, { key: "B", text: "will be" }, { key: "C", text: "was" }, { key: "D", text: "would be" }], correct: "D", explanation: { step1: "Nếu tính liêm chính học thuật bị phá vỡ có hệ thống, uy tín của tổ chức sẽ bị hủy hoại hoàn toàn.", step2: "A. is; B. will be; C. was; D. would be.", step3: "Mệnh đề If dùng dạng quá khứ đơn bị động 'were compromised' chỉ câu điều kiện loại 2 giả định.", step4: "Mệnh đề kết quả áp dụng công thức chuẩn loại 2 'would be + V3' nên chọn D." } },
+            { id: 41, question: "If renewable energy costs continue declining, fossil fuels ______ gradually phased out.", options: [{ key: "A", text: "are" }, { key: "B", text: "were" }, { key: "C", text: "will be" }, { key: "D", text: "would be" }], correct: "C", explanation: { step1: "Nếu chi phí năng lượng tái tạo tiếp tục giảm, nhiên liệu hóa thạch sẽ dần bị xóa sổ.", step2: "A. are; B. were; C. will be; D. would be.", step3: "Mệnh đề If dùng hiện tại đơn 'continue' thể hiện thực tế khả thi tương lai -> Câu điều kiện loại 1.", step4: "Mệnh đề kết quả áp dụng công thức tương lai đơn bị động 'will be + V3' nên đáp án chuẩn là C." } },
+            { id: 42, question: "Had transparency not improved, corruption scandals ______ even more pervasive.", options: [{ key: "A", text: "become" }, { key: "B", text: "would become" }, { key: "C", text: "would have become" }, { key: "D", text: "became" }], correct: "C", explanation: { step1: "Nếu tính minh bạch không được cải thiện, các vụ bê bối tham nhũng đã tràn lan hơn nữa rồi.", step2: "A. become; B. would become; C. would have become; D. became.", step3: "Câu bắt đầu bằng cấu trúc đảo ngữ quá khứ hoàn thành loại 3 'Had + S + not + V3'.", step4: "Mệnh đề kết quả áp dụng đúng công thức câu điều kiện loại 3 'would have + V3' nên chọn C." } },
+            { id: 43, question: "If talent migration accelerates further, domestic innovation capacity ______ significantly weakened.", options: [{ key: "A", text: "becomes" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "became" }], correct: "B", explanation: { step1: "Nếu nạn chảy máu chất xám leo thang hơn, năng lực sáng tạo trong nước sẽ bị suy yếu mạnh.", step2: "A. becomes; B. will be; C. would be; D. became.", step3: "Mệnh đề If chia hiện tại đơn 'accelerates' chỉ mối nguy cơ thực tế ở tương lai -> Điều kiện loại 1.", step4: "Mệnh đề kết quả tương ứng chia dạng tương lai đơn bị động 'will be + V3' nên chọn B." } },
+            { id: 44, question: "If policymakers were less constrained by short-term cycles, reforms ______ more ambitious.", options: [{ key: "A", text: "would be" }, { key: "B", text: "will be" }, { key: "C", text: "is" }, { key: "D", text: "were" }], correct: "A", explanation: { step1: "Nếu các nhà hoạch định ít bị ràng buộc bởi tư duy ngắn hạn, các cuộc cải cách sẽ tham vọng hơn.", step2: "A. would be; B. will be; C. is; D. were.", step3: "Mệnh đề If chia ở quá khứ đơn 'were' thể hiện tình trạng giả định hiện tại -> Điều kiện loại 2.", step4: "Mệnh đề chính áp dụng công thức câu điều kiện loại 2 'would + V' nên chọn A." } },
+            { id: 45, question: "Had the treaty been ratified unanimously, regional tensions ______ substantially alleviated.", options: [{ key: "A", text: "are" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "were" }], correct: "C", explanation: { step1: "Nếu hiệp ước được nhất trí thông qua, căng thẳng khu vực đã được xoa dịu phần lớn rồi.", step2: "A. are; B. would be; C. would have been; D. were.", step3: "Khởi đầu bằng cấu trúc đảo ngữ quá khứ hoàn thành bị động loại 3: Had the treaty been ratified.", step4: "Mệnh đề kết quả tuân thủ chính xác công thức bị động loại 3 'would have been' nên chọn C." } },
+            { id: 46, question: "If technological literacy improves broadly, workforce adaptability ______ dramatically enhanced.", options: [{ key: "A", text: "will be" }, { key: "B", text: "was" }, { key: "C", text: "is" }, { key: "D", text: "would be" }], correct: "A", explanation: { step1: "Nếu sự hiểu biết công nghệ tăng rộng rãi, khả năng thích ứng của lao động sẽ nâng cao rõ rệt.", step2: "A. will be; B. was; C. is; D. would be.", step3: "Mệnh đề If chia hiện tại đơn 'improves' chỉ tình huống thực tế khả thi tương lai -> Câu điều kiện loại 1.", step4: "Mệnh đề kết quả áp dụng cấu trúc bị động tương lai đơn 'will be + V3' nên đáp án chuẩn xác là A." } },
+            { id: 47, question: "If the crisis had not exposed systemic flaws, institutional reform ______ indefinitely postponed.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "was" }], correct: "C", explanation: { step1: "Nếu cuộc khủng hoảng không phơi bày lỗ hổng hệ thống, cải cách thể chế đã bị hoãn vô thời hạn.", step2: "A. is; B. would be; C. would have been; D. was.", step3: "Mệnh đề If chia quá khứ hoàn thành 'had not exposed' thuộc cấu trúc câu điều kiện loại 3.", step4: "Mệnh đề chính tương ứng tuân thủ công thức bị động loại 3 'would have been + V3' nên chọn C." } },
+            { id: 48, question: "If carbon pricing were implemented globally, emissions ______ more effectively reduced.", options: [{ key: "A", text: "are" }, { key: "B", text: "will be" }, { key: "C", text: "would be" }, { key: "D", text: "were" }], correct: "C", explanation: { step1: "Nếu việc định giá carbon triển khai toàn cầu, lượng khí thải sẽ được giảm hiệu quả hơn.", step2: "A. are; B. will be; C. would be; D. were.", step3: "Mệnh đề If dùng quá khứ bị động 'were implemented' báo hiệu đây là câu điều kiện loại 2 giả định.", step4: "Mệnh đề kết quả tương ứng chia theo công thức loại 2 'would be + V3' nên chọn C." } },
+            { id: 49, question: "Unless structural reforms are enacted promptly, fiscal deficits ______ persistently widen.", options: [{ key: "A", text: "widen" }, { key: "B", text: "will widen" }, { key: "C", text: "widened" }, { key: "D", text: "would widen" }], correct: "B", explanation: { step1: "Trừ khi cải cách cấu trúc được ban hành kịp thời, thâm hụt ngân sách sẽ tiếp tục phình to.", step2: "A. widen; B. will widen; C. widened; D. would widen.", step3: "Mệnh đề 'Unless + Hiện tại đơn bị động (are enacted)' chỉ tình huống thực tế phát triển -> Điều kiện loại 1.", step4: "Mệnh đề kết quả áp dụng công thức tương lai đơn 'will + V' nên chọn B." } },
+            { id: 50, question: "If strategic foresight had guided earlier decisions, geopolitical leverage ______ considerably stronger today.", options: [{ key: "A", text: "is" }, { key: "B", text: "would be" }, { key: "C", text: "would have been" }, { key: "D", text: "were" }], correct: "B", explanation: { step1: "Nếu tầm nhìn chiến lược dẫn dắt các quyết định trước đây, thế lực địa chính trị đã mạnh hơn hôm nay.", step2: "A. is; B. would be; C. would have been; D. were.", step3: "Mệnh đề If chứa quá khứ hoàn thành 'had guided' (loại 3) phối hợp mốc kết quả hiện tại 'today'.", step4: "Áp dụng câu điều kiện hỗn hợp 3 - 2, vế kết quả hiện tại dùng hình thái loại 2 'would + V' nên chọn B." } }
+        ];
+
+        let userAnswers = {};
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(120, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch(e) {}
+        }
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            confettiParticles = [];
+            const colors = ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675', '#00D26A'];
+            for(let i=0; i<60; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 4 - 2,
+                    speedY: Math.random() * 4 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            confettiParticles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+                if (p.y < canvas.height) active = true;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            });
+            if (active) requestAnimationFrame(animateConfetti);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+
+            quizData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "card";
+                card.id = `card-${q.id}`;
+
+                let html = `<div class="question-text"><strong>Câu ${index + 1}:</strong> ${q.question}</div>`;
+                
+                let shuffledOptions = [...q.options];
+                shuffleArray(shuffledOptions);
+
+                html += `<div class="options-container">`;
+                shuffledOptions.forEach(opt => {
+                    html += `
+                        <button class="option-btn" id="opt-${q.id}-${opt.key}" onclick="checkAnswer(${q.id}, '${opt.key}', '${q.correct}')">
+                            ${opt.key}. ${opt.text}
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `
+                    <div class="explanation-box" id="explain-${q.id}">
+                        <div class="explanation-title">🌟 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                        <div class="explanation-step"><strong>Bước 1 - Dịch nghĩa câu:</strong> ${q.explanation.step1}</div>
+                        <div class="explanation-step"><strong>Bước 2 - Ý nghĩa các đáp án:</strong> ${q.explanation.step2}</div>
+                        <div class="explanation-step"><strong>Bước 3 - Tại sao đáp án này ĐÚNG:</strong> ${q.explanation.step3}</div>
+                        <div class="explanation-step"><strong>Bước 4 - Tại sao các đáp án khác SAI:</strong> ${q.explanation.step4}</div>
+                    </div>
+                `;
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(questionId, selectedKey, correctKey) {
+            if (userAnswers[questionId] !== undefined) return;
+
+            userAnswers[questionId] = (selectedKey === correctKey);
+            const card = document.getElementById(`card-${questionId}`);
+            const selectedBtn = document.getElementById(`opt-${questionId}-${selectedKey}`);
+            const correctBtn = document.getElementById(`opt-${questionId}-${correctKey}`);
+
+            if (selectedKey === correctKey) {
+                if (selectedBtn) selectedBtn.classList.add('correct');
+                playSound('correct');
+                triggerConfetti();
+            } else {
+                if (selectedBtn) selectedBtn.classList.add('wrong');
+                if (correctBtn) correctBtn.classList.add('correct');
+                card.classList.add('shake-animation');
+                playSound('wrong');
+                setTimeout(() => { card.classList.remove('shake-animation'); }, 500);
+            }
+
+            document.getElementById(`explain-${questionId}`).style.display = "block";
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            const totalQuestions = quizData.length;
+
+            quizData.forEach(q => {
+                if (userAnswers[q.id] === true) correctCount++;
+            });
+
+            const scorePercentage = (correctCount / totalQuestions) * 100;
+            let comment = "";
+
+            if (scorePercentage < 50) {
+                comment = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 60 && scorePercentage <= 80) {
+                comment = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 90) {
+                comment = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+            } else {
+                comment = "Con đã có sự tiến bộ rất cố gắng rồi, đọc kỹ lại các câu sai để học cấu trúc mới con nhé!";
+            }
+
+            document.getElementById('modal-score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('modal-comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = "flex";
+            
+            if (scorePercentage >= 60) triggerConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = "none";
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
